@@ -9,15 +9,16 @@ namespace finalattempt
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Redirect to login if user is not logged in
             if (Session["UserId"] == null)
             {
-                Response.Redirect("Login.aspx");
+                Response.Redirect("Default.aspx"); // Login page
             }
 
             if (!IsPostBack)
             {
+                lblUser.Text = Session["Username"].ToString();
                 LoadDashboard();
-                LoadUserInfo();
             }
         }
 
@@ -48,23 +49,20 @@ namespace finalattempt
                 gvClaims.DataSource = dt;
                 gvClaims.DataBind();
 
-                // Optional: show summary numbers
+                // Update summary labels
                 lblTotalClaims.Text = dt.Rows.Count.ToString();
-                lblPending.Text = dt.Select("Status = 'Pending'").Length.ToString();
-                lblApproved.Text = dt.Select("Status = 'Approved'").Length.ToString();
+                lblPending.Text = dt.Select("Status='Pending'").Length.ToString();
+                lblApproved.Text = dt.Select("Status='Approved'").Length.ToString();
             }
         }
 
-        private void LoadUserInfo()
-        {
-            lblUser.Text = Session["Username"] != null ? Session["Username"].ToString() : "User";
-        }
-
+        // Logout button click event
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             Session.Clear();
             Session.Abandon();
-            Response.Redirect("Login.aspx");
+            Response.Redirect("Default.aspx"); // Redirect to login page
         }
     }
 }
+
